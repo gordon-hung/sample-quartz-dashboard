@@ -1,12 +1,12 @@
-# ghlearning-quartz-dashboard-sample
+# sample-quartz-dashboard
 
-[![.NET](https://github.com/gordon-hung/ghlearning-quartz-dashboard-sample/actions/workflows/dotnet.yml/badge.svg?branch=master)](https://github.com/gordon-hung/ghlearning-quartz-dashboard-sample/actions/workflows/dotnet.yml) [![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/gordon-hung/ghlearning-quartz-dashboard-sample) [![codecov](https://codecov.io/gh/gordon-hung/ghlearning-quartz-dashboard-sample/graph/badge.svg?token=OZYAualf9y)](https://codecov.io/gh/gordon-hung/ghlearning-quartz-dashboard-sample)
+[![.NET](https://github.com/gordon-hung/sample-quartz-dashboard/actions/workflows/dotnet.yml/badge.svg?branch=master)](https://github.com/gordon-hung/sample-quartz-dashboard/actions/workflows/dotnet.yml) [![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/gordon-hung/sample-quartz-dashboard) [![codecov](https://codecov.io/gh/gordon-hung/sample-quartz-dashboard/graph/badge.svg?token=OZYAualf9y)](https://codecov.io/gh/gordon-hung/sample-quartz-dashboard)
 
 **English** | [繁體中文](README.zh-TW.md)
 
 ## Purpose and scope
 
-GHLearning.QuartzDashboardSample is a .NET web application that provides a **dashboard for managing and monitoring Quartz.NET jobs**. It offers job scheduling, execution tracking and management, and follows Clean Architecture for maintainability and testability.
+SampleQuartzDashboard is a .NET web application that provides a **dashboard for managing and monitoring Quartz.NET jobs**. It offers job scheduling, execution tracking and management, and follows Clean Architecture for maintainability and testability.
 
 Job and scheduler events are captured by Quartz listeners (`QuartzJobListener`, `QuartzSchedulerListener`) and pushed to the browser in real time through a **SignalR** hub (`/schedulerHub`). Job definitions are stored in **MongoDB** through EF Core.
 
@@ -32,13 +32,13 @@ Dependencies flow inward toward the domain core. The application is split into f
 
 ## Getting started
 
-Prerequisites: [.NET 11 SDK](https://dotnet.microsoft.com/download) and MongoDB (connection string in `src/GHLearning.QuartzDashboardSample.Web/appsettings.json`).
+Prerequisites: [.NET 11 SDK](https://dotnet.microsoft.com/download) and MongoDB (connection string in `src/SampleQuartzDashboard.Web/appsettings.json`).
 
 ```bash
 dotnet restore
 dotnet build
 dotnet test
-dotnet run --project src/GHLearning.QuartzDashboardSample.Web
+dotnet run --project src/SampleQuartzDashboard.Web
 ```
 
 ## Summary

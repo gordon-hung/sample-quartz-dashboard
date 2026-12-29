@@ -1,6 +1,6 @@
 # AGENTS.md
 
-Instructions for AI coding agents (Codex, Claude Code, GitHub Copilot, Cursor and similar tools) working in **ghlearning-quartz-dashboard-sample**.
+Instructions for AI coding agents (Codex, Claude Code, GitHub Copilot, Cursor and similar tools) working in **sample-quartz-dashboard**.
 
 ## Read the README first
 
@@ -15,19 +15,19 @@ The README explains what this sample demonstrates, how it is organised and how t
 
 ## Repository facts
 
-- GitHub: `gordon-hung/ghlearning-quartz-dashboard-sample`
-- Solution: `GHLearning.QuartzDashboardSample.sln`
+- GitHub: `gordon-hung/sample-quartz-dashboard`
+- Solution: `SampleQuartzDashboard.sln`
 - Target framework: .NET 11 (`net11.0`), defined once in `Directory.Build.props` together with `ImplicitUsings` and `Nullable`. Do not add `<TargetFramework>` to individual project files.
-- Root namespace: `GHLearning.*`. Keep namespaces aligned with project and folder names.
+- Root namespace: `SampleQuartzDashboard.*`. Keep namespaces aligned with project and folder names.
 - Projects:
-  - `src/GHLearning.QuartzDashboardSample.Application/GHLearning.QuartzDashboardSample.Application.csproj` (library/app)
-  - `src/GHLearning.QuartzDashboardSample.Core/GHLearning.QuartzDashboardSample.Core.csproj` (library/app)
-  - `src/GHLearning.QuartzDashboardSample.Infrastructure/GHLearning.QuartzDashboardSample.Infrastructure.csproj` (library/app)
-  - `src/GHLearning.QuartzDashboardSample.SharedKernel/GHLearning.QuartzDashboardSample.SharedKernel.csproj` (library/app)
-  - `src/GHLearning.QuartzDashboardSample.Web/GHLearning.QuartzDashboardSample.Web.csproj` (web)
-  - `test/GHLearning.QuartzDashboardSample.ApplicationTest/GHLearning.QuartzDashboardSample.ApplicationTest.csproj` (tests)
-  - `test/GHLearning.QuartzDashboardSample.InfrastructureTest/GHLearning.QuartzDashboardSample.InfrastructureTest.csproj` (tests)
-  - `test/GHLearning.QuartzDashboardSample.WebTest/GHLearning.QuartzDashboardSample.WebTest.csproj` (tests)
+  - `src/SampleQuartzDashboard.Application/SampleQuartzDashboard.Application.csproj` (library/app)
+  - `src/SampleQuartzDashboard.Core/SampleQuartzDashboard.Core.csproj` (library/app)
+  - `src/SampleQuartzDashboard.Infrastructure/SampleQuartzDashboard.Infrastructure.csproj` (library/app)
+  - `src/SampleQuartzDashboard.SharedKernel/SampleQuartzDashboard.SharedKernel.csproj` (library/app)
+  - `src/SampleQuartzDashboard.Web/SampleQuartzDashboard.Web.csproj` (web)
+  - `test/SampleQuartzDashboard.ApplicationTest/SampleQuartzDashboard.ApplicationTest.csproj` (tests)
+  - `test/SampleQuartzDashboard.InfrastructureTest/SampleQuartzDashboard.InfrastructureTest.csproj` (tests)
+  - `test/SampleQuartzDashboard.WebTest/SampleQuartzDashboard.WebTest.csproj` (tests)
 
 ## Build and test
 
