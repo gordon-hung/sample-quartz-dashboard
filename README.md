@@ -1,6 +1,6 @@
 # sample-quartz-dashboard
 
-[![.NET](https://github.com/gordon-hung/sample-quartz-dashboard/actions/workflows/dotnet.yml/badge.svg?branch=master)](https://github.com/gordon-hung/sample-quartz-dashboard/actions/workflows/dotnet.yml) [![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/gordon-hung/sample-quartz-dashboard) [![codecov](https://codecov.io/gh/gordon-hung/sample-quartz-dashboard/graph/badge.svg?token=OZYAualf9y)](https://codecov.io/gh/gordon-hung/sample-quartz-dashboard)
+[![.NET](https://github.com/gordon-hung/sample-quartz-dashboard/actions/workflows/dotnet.yml/badge.svg?branch=master)](https://github.com/gordon-hung/sample-quartz-dashboard/actions/workflows/dotnet.yml) [![Ask DeepWiki](https://img.shields.io/badge/Ask-DeepWiki-blue)](https://deepwiki.com/gordon-hung/sample-quartz-dashboard) [![codecov](https://codecov.io/gh/gordon-hung/sample-quartz-dashboard/graph/badge.svg?token=OZYAualf9y)](https://codecov.io/gh/gordon-hung/sample-quartz-dashboard)
 
 **English** | [繁體中文](README.zh-TW.md)
 
