@@ -80,9 +80,10 @@ public class QuartzHostedService(
 	/// <summary>
 	/// Gets the job schedules.
 	/// </summary>
+	/// <param name="cancellationToken">The cancellation token.</param>
 	/// <returns></returns>
 	/// <exception cref="InvalidOperationException">Scheduler is not initialized.</exception>
-	public async Task<IEnumerable<JobInfo>> GetJobSchedules()
+	public async Task<IEnumerable<JobInfo>> GetJobSchedules(CancellationToken cancellationToken = default)
 	{
 		if (_jobs == null)
 			return [];
@@ -110,21 +111,21 @@ public class QuartzHostedService(
 		else
 		{
 			var jobKeys = new List<JobKey>();        //以 JobKey 存放所有的 Job, 每一個 Job 都有一個雖一的 JobKey
-			var groupNames = await Scheduler.GetJobGroupNames().ConfigureAwait(false); //取得排程器中所有已知的 IJobDetail group
+			var groupNames = await Scheduler.GetJobGroupNames(cancellationToken).ConfigureAwait(false); //取得排程器中所有已知的 IJobDetail group
 
 			// 以 groupname 取得 JobKey放入 jobKeyList 中
 			foreach (var groupName in groupNames.OrderBy(groupName => groupName))
 			{
-				jobKeys.AddRange(await Scheduler.GetJobKeys(GroupMatcher<JobKey>.GroupEquals(groupName)).ConfigureAwait(false));
+				jobKeys.AddRange(await Scheduler.GetJobKeys(GroupMatcher<JobKey>.GroupEquals(groupName), cancellationToken).ConfigureAwait(false));
 			}
 
 			foreach (var jobKey in jobKeys.OrderBy(t => t.Name))
 			{
-				var jobDetail = await Scheduler.GetJobDetail(jobKey).ConfigureAwait(false);  //以JobKey 取得 JobDetail
+				var jobDetail = await Scheduler.GetJobDetail(jobKey, cancellationToken).ConfigureAwait(false);  //以JobKey 取得 JobDetail
 				if (jobDetail == null)
 					continue;
 
-				var triggersList = await Scheduler.GetTriggersOfJob(jobKey).ConfigureAwait(false);  //以JobKey取得所有 Trigger(一個 Job 可以有多個 Trigger)
+				var triggersList = await Scheduler.GetTriggersOfJob(jobKey, cancellationToken).ConfigureAwait(false);  //以JobKey取得所有 Trigger(一個 Job 可以有多個 Trigger)
 				var triggers = triggersList.AsEnumerable().FirstOrDefault();  //從 Trigger 清單中取得第一個 Trigger
 				if (triggers == null)
 					continue;
@@ -134,7 +135,7 @@ public class QuartzHostedService(
 					? ((triggers as SimpleTriggerImpl)?.RepeatInterval.ToString())
 					: ((triggers as CronTriggerImpl)?.CronExpressionString);
 
-				var jobExecution = await GetExecutingJob(jobKey.Name!).ConfigureAwait(false);
+				var jobExecution = await GetExecutingJob(jobKey.Name!, cancellationToken).ConfigureAwait(false);
 
 				// 將每一筆 Job 的明細資料放入 jobInfoLst 中
 				jobInfos.Add(new JobInfo(
@@ -175,11 +176,11 @@ public class QuartzHostedService(
 	{
 		if (Scheduler != null && !Scheduler.IsShutdown)
 		{
-			var targetExecutingJob = await GetExecutingJob(jobName).ConfigureAwait(false);
+			var targetExecutingJob = await GetExecutingJob(jobName, CancellationToken).ConfigureAwait(false);
 			if (targetExecutingJob != null)
 			{
 				logger.LogInformation("Time:{timeAt} - JobName:{jobName} - Activity:{activity}", timeProvider.GetUtcNow(), jobName, nameof(InterruptJobAsync));
-				await Scheduler.Interrupt(new JobKey(jobName)).ConfigureAwait(false);
+				await Scheduler.Interrupt(new JobKey(jobName), CancellationToken).ConfigureAwait(false);
 			}
 		}
 	}
@@ -188,12 +189,13 @@ public class QuartzHostedService(
 	/// Gets the executing job.
 	/// </summary>
 	/// <param name="jobName">Name of the job.</param>
+	/// <param name="cancellationToken">The cancellation token.</param>
 	/// <returns></returns>
-	private async Task<IJobExecutionContext?> GetExecutingJob(string jobName)
+	private async Task<IJobExecutionContext?> GetExecutingJob(string jobName, CancellationToken cancellationToken)
 	{
 		if (Scheduler != null)
 		{
-			var executingJobs = await Scheduler.GetCurrentlyExecutingJobs().ConfigureAwait(false);
+			var executingJobs = await Scheduler.GetCurrentlyExecutingJobs(cancellationToken).ConfigureAwait(false);
 			return executingJobs.FirstOrDefault(j => j.JobDetail.Key.Name == jobName);
 		}
 

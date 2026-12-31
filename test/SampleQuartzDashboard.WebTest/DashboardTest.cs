@@ -35,6 +35,7 @@ public sealed class DashboardTest : IDisposable
 		_client = _factory.CreateClient();
 		_hub = _factory.Services.GetRequiredService<SchedulerHub>();
 		_hub.Clients = _clients;
+		_hub.Context = Substitute.For<HubCallerContext>();
 	}
 
 	public void Dispose()
@@ -59,6 +60,15 @@ public sealed class DashboardTest : IDisposable
 	[InlineData("/Home/Error", "Request ID")]
 	public async Task Pages_AreRendered(string path, string expected)
 		=> Assert.Contains(expected, await _client.GetStringAsync(path));
+
+	[Fact]
+	public async Task Dashboard_HasTableHeadersAndPinsItsScripts()
+	{
+		var page = await _client.GetStringAsync("/");
+
+		Assert.Equal(8, page.Split("<th scope=\"col\"").Length - 1);
+		Assert.Equal(2, page.Split("integrity=\"sha384-").Length - 1);
+	}
 
 	[Theory]
 	[InlineData("/live")]

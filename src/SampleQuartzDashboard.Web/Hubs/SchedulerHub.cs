@@ -18,7 +18,7 @@ public class SchedulerHub(QuartzHostedService quartzHostedService) : Hub
 	{
 		if (Clients != null)
 		{
-			var dtos = await quartzHostedService.GetJobSchedules().ConfigureAwait(false);
+			var dtos = await quartzHostedService.GetJobSchedules(Context.ConnectionAborted).ConfigureAwait(false);
 			var viewModels = dtos.Select(job => new JobInfoViewModel(
 				JobName: job.JobName,
 				JobDesc: job.JobDesc,

@@ -6,6 +6,7 @@ using Microsoft.Extensions.Logging.Abstractions;
 using NSubstitute;
 using Quartz;
 using Quartz.Impl;
+using Quartz.Impl.Matchers;
 using QuartzHostedService = SampleQuartzDashboard.Infrastructure.QuartzJob.QuartzHostedService;
 
 namespace SampleQuartzDashboard.InfrastructureTest.QuartzJob;
@@ -112,6 +113,33 @@ public sealed class QuartzHostedServiceTest : IAsyncLifetime
 		await _job.Interrupted.Task.WaitAsync(TimeSpan.FromSeconds(10));
 
 		Assert.Equal(JobStatus.Running, running.JobStatus);
+	}
+
+	[Fact]
+	public async Task GetJobSchedules_PassesTheCancellationTokenToTheScheduler()
+	{
+		await _sut.StartAsync(CancellationToken.None);
+		var original = _sut.Scheduler;
+		using var cancellation = new CancellationTokenSource();
+		var key = new JobKey("first");
+		var scheduler = Substitute.For<IScheduler>();
+		scheduler.GetJobGroupNames(cancellation.Token).Returns(["group"]);
+		scheduler.GetJobKeys(Arg.Any<GroupMatcher<JobKey>>(), cancellation.Token).Returns([key]);
+		scheduler.GetJobDetail(key, cancellation.Token).Returns(JobBuilder.Create<BlockingJob>().WithIdentity(key).Build());
+		scheduler.GetTriggersOfJob(key, cancellation.Token).Returns([TriggerBuilder.Create().WithCronSchedule(NeverFires).Build()]);
+		scheduler.GetCurrentlyExecutingJobs(cancellation.Token).Returns([]);
+
+		try
+		{
+			_sut.Scheduler = scheduler;
+
+			Assert.Equal("first", Assert.Single(await _sut.GetJobSchedules(cancellation.Token)).JobName);
+			await scheduler.Received(1).GetCurrentlyExecutingJobs(cancellation.Token);
+		}
+		finally
+		{
+			_sut.Scheduler = original;
+		}
 	}
 
 	[Fact]
