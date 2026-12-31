@@ -216,7 +216,7 @@ public class QuartzHostedService(
 			.WithDescription(jobType.Name)
 			.Build();
 
-		jobDetail.JobDataMap.Put("Entity", jobInfoEntity);
+		jobDetail.JobDataMap["Entity"] = jobInfoEntity;
 
 		return jobDetail;
 	}
